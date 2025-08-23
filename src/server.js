@@ -3,6 +3,7 @@ const app = express()
 const mongoose = require("mongoose")
 require("dotenv").config()
 const cors = require("cors")
+const {OtpRouter} = require("./Routes/otpRoutes")
 const cookieParser = require("cookie-parser")
 
 
@@ -10,6 +11,7 @@ const cookieParser = require("cookie-parser")
 app.use(cors())
 app.use(express.json())
 app.use(cookieParser())
+app.use(OtpRouter)
 
 
 mongoose.connect(process.env.MONGO_URL)

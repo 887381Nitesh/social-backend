@@ -1,4 +1,5 @@
 const mongoose = require("mongoose")
+const validator = require("validator")
 
 const verifiedMail = mongoose.Schema({
 mail : {
@@ -7,7 +8,7 @@ mail : {
     trim : true,
     validate : function(val)
     {
-        const isMailValid = validator(val)
+        const isMailValid = validator.isEmail(val)
         if(!isMailValid)
         {
             throw new Error("Please enter a valid email")

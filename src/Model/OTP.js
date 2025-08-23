@@ -5,7 +5,7 @@ const otpSchema = mongoose.Schema({
    otp  : {
     type: String,
     required : true,
-    minLength : 6,
+    minlength : 6,
     trim : true
    },
    mail : {
@@ -24,7 +24,8 @@ const otpSchema = mongoose.Schema({
    
    },
    createdAt : {
-    type : String,
+    type : Date,
+    default : Date.now(),
     expires : 60 * 2
 }
 })
